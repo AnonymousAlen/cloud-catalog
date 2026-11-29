@@ -7,6 +7,12 @@ const PORT = process.env.PORT || 8080;
 // Serve the frontend from the public folder
 app.use(express.static('public'));
 
+
+// Home page
+app.get('/', (req, res) => {
+    res.sendFile(__dirname + '/public/index.html');
+});
+
 // GET /api/services
 app.get('/api/services', (req, res) => {
     const services = [
