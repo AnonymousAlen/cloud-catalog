@@ -9,99 +9,380 @@
     <style>
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
         }
 
         body {
+            margin: 0;
             font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #1f2937;
+            line-height: 1.6;
+            background-color: #F7F3EE;
+            color: #2D2926;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            padding: 30px 20px;
         }
 
-        .container {
-            width: 90%;
-            max-width: 800px;
-            background: white;
-            padding: 50px;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-            text-align: center;
+        /* Main page */
+
+        .page {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+            background-color: #FFFDF9;
+            border: 1px solid #D8CEC3;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Header */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background-color: #2D2926;
+            color: #F7F3EE;
+
+            padding: 20px 35px;
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .project-label {
+            font-size: 13px;
+            color: #E8B07A;
+        }
+
+        /* Main content */
+
+        main {
+            padding: 60px 70px 55px;
+        }
+
+        .intro {
+            max-width: 720px;
+        }
+
+        .intro-label {
+            display: inline-block;
+
+            color: #C96B4B;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+
+            margin-bottom: 14px;
         }
 
         h1 {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
+            margin: 0 0 20px;
 
-        .student-info {
-            font-size: 18px;
-            margin-bottom: 35px;
-            line-height: 1.8;
-        }
+            font-size: 42px;
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: -1px;
 
-        .student-info strong {
-            color: #2563eb;
-        }
-
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .button {
-            text-decoration: none;
-            background: #2563eb;
-            color: white;
-            padding: 14px 25px;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: 0.2s;
-        }
-
-        .button:hover {
-            background: #1d4ed8;
+            color: #2D2926;
         }
 
         .description {
-            margin-bottom: 30px;
-            color: #4b5563;
-            line-height: 1.6;
+            max-width: 650px;
+
+            margin: 0;
+
+            color: #756B65;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* Information cards */
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+
+            margin-top: 42px;
+        }
+
+        .detail-card {
+            padding: 22px 25px;
+
+            background-color: #F7F3EE;
+            border: 1px solid #D8CEC3;
+            border-radius: 8px;
+        }
+
+        .detail-title {
+            margin-bottom: 9px;
+
+            color: #756B65;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .detail-main {
+            margin-bottom: 4px;
+
+            color: #2D2926;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .detail-sub {
+            color: #756B65;
+            font-size: 13px;
+        }
+
+        /* API section */
+
+        .api-section {
+            margin-top: 46px;
+        }
+
+        .section-title {
+            margin-bottom: 17px;
+
+            color: #C96B4B;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .api-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .api-button {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 20px;
+
+            background-color: #F1D8CA;
+            color: #2D2926;
+
+            border: 1px solid #D8CEC3;
+            border-radius: 7px;
+
+            text-decoration: none;
+
+            transition: 0.2s ease;
+        }
+
+        .api-button:hover {
+            background-color: #C96B4B;
+            border-color: #C96B4B;
+            color: white;
+        }
+
+        .button-text {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .arrow {
+            color: #A84F35;
+            font-size: 18px;
+            transition: 0.2s ease;
+        }
+
+        .api-button:hover .arrow {
+            color: white;
+        }
+
+        /* Footer */
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 35px;
+
+            background-color: #2D2926;
+            color: #F7F3EE;
+
+            font-size: 12px;
+        }
+
+        .technologies {
+            color: #E8B07A;
+        }
+
+        /* Responsive design */
+
+        @media screen and (max-width: 700px) {
+
+            body {
+                padding: 15px;
+            }
+
+            header {
+                padding: 18px 22px;
+            }
+
+            main {
+                padding: 45px 25px;
+            }
+
+            h1 {
+                font-size: 35px;
+            }
+
+            .details,
+            .api-links {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+
+                padding: 18px 22px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="page">
 
-        <h1>Enterprise Cloud Service Catalog</h1>
+        <header>
+            <div class="brand">
+                Cloud Service Catalog
+            </div>
 
-        <div class="student-info">
-            <p><strong>Name:</strong> Alen Saji</p>
-            <p><strong>Roll Number:</strong> 2648006</p>
-        </div>
+            <div class="project-label">
+                MDS Project
+            </div>
+        </header>
 
-        <p class="description">
-            Explore the available cloud services and check the current
-            system status through the API endpoints.
-        </p>
 
-        <div class="buttons">
-            <a href="/api/services" class="button">
-                View Cloud Services
-            </a>
+        <main>
 
-            <a href="/api/status" class="button">
-                Check System Status
-            </a>
-        </div>
+            <section class="intro">
+
+                <div class="intro-label">
+                    Enterprise Cloud Services
+                </div>
+
+                <h1>
+                    Enterprise Cloud<br>
+                    Service Catalog
+                </h1>
+
+                <p class="description">
+                    A centralized catalog of selected cloud services,
+                    their categories, pricing models, and current system status.
+                </p>
+
+            </section>
+
+
+            <section class="details">
+
+                <div class="detail-card">
+
+                    <div class="detail-title">
+                        Student
+                    </div>
+
+                    <div class="detail-main">
+                        Alen Saji
+                    </div>
+
+                    <div class="detail-sub">
+                        Roll Number: 2648006
+                    </div>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-title">
+                        Project
+                    </div>
+
+                    <div class="detail-main">
+                        Cloud Service Catalog
+                    </div>
+
+                    <div class="detail-sub">
+                        Enterprise service information and API access
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="api-section">
+
+                <div class="section-title">
+                    Available API Routes
+                </div>
+
+                <div class="api-links">
+
+                    <a href="/api/services" class="api-button">
+
+                        <span class="button-text">
+                            View Cloud Services
+                        </span>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a href="/api/status" class="api-button">
+
+                        <span class="button-text">
+                            Check System Status
+                        </span>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <footer>
+
+            <div class="technologies">
+                Node.js · Express · REST API
+            </div>
+
+            <div>
+                2026
+            </div>
+
+        </footer>
 
     </div>
 
