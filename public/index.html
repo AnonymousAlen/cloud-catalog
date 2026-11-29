@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Enterprise Cloud Service Catalog</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .student-info {
+            font-size: 18px;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .student-info strong {
+            color: #2563eb;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        .description {
+            margin-bottom: 30px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Enterprise Cloud Service Catalog</h1>
+
+        <div class="student-info">
+            <p><strong>Name:</strong> Alen Saji</p>
+            <p><strong>Roll Number:</strong> 2648006</p>
+        </div>
+
+        <p class="description">
+            Explore the available cloud services and check the current
+            system status through the API endpoints.
+        </p>
+
+        <div class="buttons">
+            <a href="/api/services" class="button">
+                View Cloud Services
+            </a>
+
+            <a href="/api/status" class="button">
+                Check System Status
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
